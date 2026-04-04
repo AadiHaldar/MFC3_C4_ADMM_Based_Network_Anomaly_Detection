@@ -1,6 +1,6 @@
 <img width="998" height="336" alt="image" src="https://github.com/user-attachments/assets/2896161b-8d51-4d57-9b92-d13fd5232937" />
 
-# Network Anomaly Detection using RPCA and MLP
+# Network Anomaly Detection using RPCA 
 
 --- 
 ## Contributors
@@ -10,7 +10,34 @@
 - Deepika Reddy  
 ---
 Amrita School of Artificial Intelligence  
-Amrita Vishwa Vidyapeetham
+---
+## Table of Contents
+
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Dataset Description](#dataset-description)
+  - [Attack Categories](#attack-categories)
+  - [Key Characteristics](#key-characteristics)
+- [Methodology](#methodology)
+  - [Traffic Representation](#1-traffic-representation)
+  - [RPCA Decomposition](#2-rpca-decomposition)
+- [RPCA Update Equation Derivation](#rpca-update-equation-derivation)
+  - [Optimization Problem](#optimization-problem)
+  - [Update for L](#update-for-l)
+  - [Update for S](#update-for-s)
+  - [Dual Variable Update](#dual-variable-update)
+- [Classification using MLP](#3-classification-using-mlp)
+- [System Pipeline](#system-pipeline)
+- [Implementation Details](#implementation-details)
+  - [Tools](#tools)
+  - [Data Processing](#data-processing)
+  - [Memory Optimization](#memory-optimization)
+- [Results](#results)
+- [Advantages](#advantages)
+- [Limitations](#limitations)
+- [Future Work](#future-work)
+- [References](#references)
+
 ---
 ## Overview
 Modern networks generate massive volumes of traffic where malicious activities such as DDoS attacks, port scans, brute-force attempts, and data exfiltration are often hidden within normal behavior. Traditional signature-based systems fail to detect evolving and zero-day attacks.
@@ -26,6 +53,50 @@ This project presents an **unsupervised anomaly detection framework** using **Ro
 - Scalable pipeline with memory-safe processing
 - Hybrid model combining optimization and deep learning
 - High classification accuracy on real-world dataset
+
+---
+## Dataset Description
+
+| Category            | Details |
+|--------------------|--------|
+| **Dataset Name**   | CICIDS 2017 |
+| **Source**         | https://www.kaggle.com/datasets/dhoogla/cicids2017 |
+| **Provider**       | Canadian Institute for Cybersecurity (CIC) |
+| **Duration**       | 5 days (July 3–7, 2017) |
+| **Data Type**      | Network traffic (PCAP + flow-based CSV features) |
+| **Total Records**  | ~2.8 million+ flows |
+| **Features**       | 79 features per flow |
+| **Protocols**      | TCP, UDP, ICMP |
+| **Traffic Type**   | Mixed (Benign + Malicious) |
+| **Labeling**       | Fully labeled (normal vs attack + attack type) |
+| **Imbalance**      | Highly imbalanced (majority benign traffic) |
+
+---
+
+### Attack Categories
+
+| Attack Type            |
+|-----------------------|
+| DDoS                  |
+| DoS                   |
+| Brute Force (FTP/SSH) |
+| Port Scanning         |
+| Web Attacks (XSS, SQL Injection) |
+| Infiltration          |
+| Botnet                |
+| Heartbleed            |
+
+---
+
+### Key Characteristics
+
+| Property                  | Description |
+|---------------------------|------------|
+| **Realism**              | Simulates real-world user behavior and traffic patterns |
+| **Feature Type**         | Flow-based (generated using CICFlowMeter) |
+| **Traffic Diversity**    | Includes multiple application protocols (HTTP, HTTPS, FTP, SSH, Email) |
+| **Use Case**             | Intrusion detection, anomaly detection, ML benchmarking |
+| **Suitability for RPCA** | High-dimensional + sparse anomalies align well with low-rank + sparse decomposition |
 
 ---
 
@@ -187,12 +258,6 @@ $$
 - GPU acceleration
 - Streaming anomaly detection
 - Graph-based network modeling
-
----
-
-## Dataset
-CICIDS 2017  
-https://www.kaggle.com/datasets/dhoogla/cicids2017
 
 ---
 
