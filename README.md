@@ -53,7 +53,7 @@ We decompose the traffic matrix $X$ into:
 
 ### Optimization Problem
 
-$$\min_{L,S} \; \|L\|_* + \lambda \|S\|_1, \quad \text{s.t. } X = L + S$$
+$$\min_{L,S} \ \|L\|_* + \lambda \|S\|_1, \quad \text{s.t. } X = L + S$$
 
 $$
 \mathcal{L}(L,S,Y) = \|L\|_* + \lambda \|S\|_1 + \langle Y, X - L - S \rangle + \frac{\mu}{2} \|X - L - S\|_F^2
