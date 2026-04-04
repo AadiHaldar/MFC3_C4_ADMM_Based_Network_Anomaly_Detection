@@ -1,6 +1,13 @@
 <img width="998" height="336" alt="image" src="https://github.com/user-attachments/assets/2896161b-8d51-4d57-9b92-d13fd5232937" />
 
 # Network Anomaly Detection using RPCA 
+<div align="center">
+  
+![MATLAB](https://img.shields.io/badge/MATLAB-R2023b-orange?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![Dataset](https://img.shields.io/badge/CICIDS-2017-blue?style=for-the-badge)
+
+</div>
 
 --- 
 ## Contributors
@@ -42,7 +49,7 @@ Amrita School of Artificial Intelligence
 ## Overview
 Modern networks generate massive volumes of traffic where malicious activities such as DDoS attacks, port scans, brute-force attempts, and data exfiltration are often hidden within normal behavior. Traditional signature-based systems fail to detect evolving and zero-day attacks.
 
-This project presents an **unsupervised anomaly detection framework** using **Robust Principal Component Analysis (RPCA)** combined with a **Multilayer Perceptron (MLP)** classifier. The system decomposes network traffic into structured (normal) and sparse (anomalous) components, enabling effective detection and classification of cyber threats.
+This project presents an **unsupervised anomaly detection framework** using **Robust Principal Component Analysis (RPCA)**. The system decomposes network traffic into structured (normal) and sparse (anomalous) components, enabling effective detection and classification of cyber threats.
 
 ---
 
@@ -97,7 +104,14 @@ This project presents an **unsupervised anomaly detection framework** using **Ro
 | **Traffic Diversity**    | Includes multiple application protocols (HTTP, HTTPS, FTP, SSH, Email) |
 | **Use Case**             | Intrusion detection, anomaly detection, ML benchmarking |
 | **Suitability for RPCA** | High-dimensional + sparse anomalies align well with low-rank + sparse decomposition |
+---
+### Dataset Modifications
 
+For computational efficiency, the dataset is downsized and minority classes are balanced using SMOTE.
+
+| Version                        | Link                                                                 |
+|--------------------------------|----------------------------------------------------------------------|
+| Downsized + Balanced Dataset   | https://www.kaggle.com/datasets/paulhd1290/cicids-2017-downsized-balanced |
 ---
 
 ## Methodology
@@ -135,7 +149,7 @@ $$
 ### Update for $L$
 
 $$
-L^{k+1} = \arg\min_L \; \|L\|_* + \langle Y, X - L - S \rangle + \frac{\mu}{2} \|X - L - S\|_F^2
+L^{k+1} = \arg\min_L \ \|L\|_* + \langle Y, X - L - S \rangle + \frac{\mu}{2} \|X - L - S\|_F^2
 $$
 
 Let $R = X - S$:
@@ -160,7 +174,7 @@ $$
 ### Update for $S$
 
 $$
-S^{k+1} = \arg\min_S \; \lambda \|S\|_1 + \langle Y, X - L - S \rangle + \frac{\mu}{2} \|X - L - S\|_F^2
+S^{k+1} = \arg\min_S \ \lambda \|S\|_1 + \langle Y, X - L - S \rangle + \frac{\mu}{2} \|X - L - S\|_F^2
 $$
 
 Let $Q = X - L$:
@@ -186,9 +200,9 @@ $$
 
 ---
 
-### 3. Classification using MLP
+### 3. Classification
 - Sparse matrix $S$ is used as features
-- MLP classifies anomalies into:
+- The features can then be used to classify the matrix into:
   - DDoS
   - Port Scan
   - Brute Force
@@ -201,14 +215,13 @@ $$
 1. Data preprocessing  
 2. Matrix construction  
 3. RPCA (ADMM) decomposition  
-4. MLP classification  
+
 
 ---
 
 ## Implementation Details
 
 ### Tools
-- Python (NumPy, SciPy, scikit-learn)
 - MATLAB (RPCA computation)
 - Dataset: CICIDS 2017
 
@@ -262,9 +275,13 @@ $$
 ---
 
 ## References
-- Robust PCA for Cyber Network Anomaly Detection (arXiv)
-- CICIDS 2017 Dataset
 
+1. **CICIDS 2017 Dataset**  
+   [View Dataset](https://www.kaggle.com/datasets/dhoogla/cicids2017)
+
+2. **Paffenroth, R., Kay, K., Servi, L. (2018)**  
+   *Robust PCA for Anomaly Detection in Cyber Networks*  
+   [Read Paper](https://arxiv.org/abs/1801.01571)
 ---
 
 
