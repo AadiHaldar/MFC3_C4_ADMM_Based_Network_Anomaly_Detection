@@ -244,9 +244,26 @@ $$
 ## Results
 
 - Effective anomaly isolation using RPCA
-- High classification accuracy (>95%)
+
+  <img width="599.5" height="325.5" alt="image" src="https://github.com/user-attachments/assets/61a4c6ae-793a-4f02-a090-3fc9562b7c15" />
+
+- High classification accuracy (>95%) (Using MLP Classifier here)
 - Strong precision, recall, and F1-score
+  
+| Class | Precision | Recall | F1 Score | Support |
+|-------|----------|--------|----------|---------|
+| 0     | 0.893    | 0.958  | 0.924    | 612     |
+| 1     | 0.993    | 0.981  | 0.987    | 591     |
+| 2     | 0.970    | 0.957  | 0.963    | 603     |
+| 3     | 0.964    | 0.953  | 0.958    | 423     |
+| 4     | 0.928    | 0.800  | 0.859    | 80      |
+| 5     | 0.971    | 0.815  | 0.886    | 81      |
+
 - Clear class separation in confusion matrix
+
+<img width="694.5" height="395" alt="image" src="https://github.com/user-attachments/assets/82347d17-1157-479e-a96a-355276a3e796" />
+
+
 
 ---
 
