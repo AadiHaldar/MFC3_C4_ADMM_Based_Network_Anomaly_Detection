@@ -61,15 +61,15 @@ $$\Rightarrow \langle Y, R - L \rangle = \langle Y, R \rangle - \langle Y, L \ra
 
 $$
 \begin{aligned}
-&= \|L\|_* - \langle Y, L \rangle + \frac{\mu}{2}\|R - L\|_F^2 \\[6pt]
-&= \|L\|_* - \langle Y, L \rangle + \frac{\mu}{2}\bigl(\|R\|_F^2 + \|L\|_F^2 - 2\langle R, L \rangle \bigr) \\[6pt]
-&= \|L\|_* + \frac{\mu}{2}\|L\|_F^2 - \langle \mu R + Y, L \rangle + \text{const.} \\[6pt]
+&= \|L\|_* - \langle Y, L \rangle + \frac{\mu}{2}\|R - L\|_F^2 \
+&= \|L\|_* - \langle Y, L \rangle + \frac{\mu}{2}\bigl(\|R\|_F^2 + \|L\|_F^2 - 2\langle R, L \rangle \bigr) \
+&= \|L\|_* + \frac{\mu}{2}\|L\|_F^2 - \langle \mu R + Y, L \rangle + \text{const.} \
 &= \|L\|_* + \frac{\mu}{2} \left\|L - \left(R + \frac{Y}{\mu}\right)\right\|_F^2 + \text{const.}
 \end{aligned}
 $$
 
 $$
-\Rightarrow L^{k+1} = \text{SVT}_{1/\mu}\!\left( X - S^k + \frac{1}{\mu} Y^k \right)
+\Rightarrow L^{k+1} = \text{SVT}_{1/\mu}\\left( X - S^k + \frac{1}{\mu} Y^k \right)
 $$
 
 ---
@@ -84,13 +84,13 @@ Let $Q = X - L$:
 
 $$
 \begin{aligned}
-&= \lambda \|S\|_1 + \langle Y, Q - S \rangle + \frac{\mu}{2} \|Q - S\|_F^2 \\[6pt]
+&= \lambda \|S\|_1 + \langle Y, Q - S \rangle + \frac{\mu}{2} \|Q - S\|_F^2 \
 &= \lambda \|S\|_1 - \langle Y, S \rangle + \frac{\mu}{2}\left\|S - \left(Q + \frac{Y}{\mu}\right)\right\|_F^2 + \text{const.}
 \end{aligned}
 $$
 
 $$
-\Rightarrow S^{k+1} = \text{soft}_{\lambda/\mu}\!\left( X - L^{k+1} + \frac{1}{\mu} Y^k \right)
+\Rightarrow S^{k+1} = \text{soft}_{\lambda/\mu}\\left( X - L^{k+1} + \frac{1}{\mu} Y^k \right)
 $$
 
 ---
