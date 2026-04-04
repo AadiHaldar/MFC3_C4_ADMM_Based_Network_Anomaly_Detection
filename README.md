@@ -1,5 +1,17 @@
+<img width="998" height="336" alt="image" src="https://github.com/user-attachments/assets/2896161b-8d51-4d57-9b92-d13fd5232937" />
+
 # Network Anomaly Detection using RPCA and MLP
 
+--- 
+## Contributors
+- Aaditya Paul  
+- Aadi Haldar  
+- Iniya M  
+- Deepika Reddy  
+---
+Amrita School of Artificial Intelligence  
+Amrita Vishwa Vidyapeetham
+---
 ## Overview
 Modern networks generate massive volumes of traffic where malicious activities such as DDoS attacks, port scans, brute-force attempts, and data exfiltration are often hidden within normal behavior. Traditional signature-based systems fail to detect evolving and zero-day attacks.
 
@@ -190,11 +202,4 @@ https://www.kaggle.com/datasets/dhoogla/cicids2017
 
 ---
 
-## Contributors
-- Aaditya Paul  
-- Aadi Haldar  
-- Iniya M  
-- Deepika Reddy  
 
-Amrita School of Artificial Intelligence  
-Amrita Vishwa Vidyapeetham
